@@ -67,7 +67,7 @@ h+='<a class="'+c+'" href="#'+l.id+'"><span class="d">'+(done[l.id]?"&#10003;":"
 document.getElementById("side").innerHTML=h}
 function render(){var i=cur(),l=all[i];side(i);var m=document.getElementById("main");
 if(!unlocked(i)){m.innerHTML='<div class="pl-box pl-lock"><h1>'+l.id+' '+l.t+'</h1><p>'+(l.s?'Lesson 1.1 is free. The rest of the course opens with a purchase, and each lesson unlocks when you pass the quiz before it.':'This lesson is coming soon.')+'</p><a class="btn2 btn-red" style="max-width:320px;margin:12px auto" href="../">See the course</a></div>';return}
-var h='<h1>'+l.id+' '+l.t+'</h1><div class="pl-vid"><div><b>Video coming soon</b><p style="margin:.4em 0 0;opacity:.8">Read the lesson below while we finish recording.</p></div></div>';
+var h='<h1>'+l.id+' '+l.t+'</h1>'+(l.id=="1.1"?'<div class="pl-vid" style="padding:0"><video controls playsinline preload="metadata" poster="../videos/lesson-1-1.jpg" src="../videos/lesson-1-1.mp4"></video></div>':'<div class="pl-vid"><div><b>Video coming soon</b><p style="margin:.4em 0 0;opacity:.8">Read the lesson below while we finish recording.</p></div></div>');
 h+='<div class="pl-box"><h2>Lesson notes</h2><p>'+l.s+'</p></div>';
 h+='<div class="pl-box"><h2>Quick quiz &mdash; get 2 of 3 to move on</h2><form id="qz">';
 l.q.forEach(function(q,n){h+='<div class="pl-q"><p>'+(n+1)+'. '+q.q+'</p>';q.o.forEach(function(o,k){h+='<label><input type="radio" name="q'+n+'" value="'+k+'"> '+o+'</label>'});h+='</div>'});
