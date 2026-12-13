@@ -51,7 +51,7 @@
 .pl-msg{font-weight:700;margin-top:10px}
 .pl-lock{text-align:center;padding:30px}
 @media(max-width:820px){.pl{grid-template-columns:1fr}.pl-side{position:static;max-height:none}}
-</style><script src="/courses/ap-calculus-ab/course-data.js?v=3"></script><script src="/assets/pay-config.js?v=2"></script><style>#side,#side *{text-align:left!important}#side h4,#side .u{text-align:center!important}</style><style>.nt,.nt *{text-align:left!important}.nt{max-width:68ch;margin:0 auto;line-height:1.7}
+</style><script src="/courses/ap-calculus-ab/course-data.js?v=4"></script><script src="/assets/pay-config.js?v=2"></script><style>#side,#side *{text-align:left!important}#side h4,#side .u{text-align:center!important}</style><style>.nt,.nt *{text-align:left!important}.nt{max-width:68ch;margin:0 auto;line-height:1.7}
 .nt h3{font:600 1.08rem Fredoka;color:#0C1A33;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #FDBB0B}
 .nt ul{margin:8px 0;padding-left:22px;list-style:disc outside}.nt li{margin:5px 0;display:list-item;list-style:disc outside!important}
 .nt .f{background:#FFF7E0;border-radius:10px;padding:6px 14px;margin:8px 0;overflow-x:auto}.nt .f div,.nt .f div *{text-align:center!important}.nt .f div{margin:8px 0;font-size:1.08rem}
@@ -113,7 +113,7 @@ function mark(f,res){f.querySelectorAll(".pl-q").forEach(function(box,n){box.que
 var s=box.querySelector("input:checked");if(s)s.parentNode.className=res[n].right?"ok":"bad";if(res[n].e){var ex=document.createElement("small");ex.textContent=res[n].e;box.appendChild(ex)}})}
 function nextLink(msg,href,label){var a=document.createElement("a");a.href=href;a.textContent=label;a.className="btn2 btn-red";a.style.maxWidth="280px";msg.appendChild(a)}
 function lesson(l,video,notes,qs,grade){var ready=done[l.id]||seen[l.id];
-$("main").innerHTML='<h1>'+l.id+' '+l.t+'</h1>'+player(video,l.id=="1.1"?"../videos/lesson-1-1.jpg?v=3":"")+
+$("main").innerHTML='<h1>'+l.id+' '+l.t+'</h1>'+player(video,l.id=="1.1"?"../videos/lesson-1-1.jpg?v=4":"")+
 '<div class="pl-box"><h2>Reading: lesson notes</h2><div class="nt">'+notes+'</div></div><div class="pl-box"><h2>Practice quiz &mdash; get 2 of 3 to move on</h2><p id="wait"'+(ready?' hidden':'')+'>Watch the whole video to open the quiz.</p><form id="qz"><fieldset id="fs"'+(ready?'':' disabled')+'>'+quizHtml(qs)+'<button class="btn2 btn-red" style="max-width:240px" type="submit">Check answers</button></fieldset><div class="pl-msg" id="msg"></div></form></div>'+help("lesson "+l.id+" "+l.t);
 wire(l.id,function(){$("fs").disabled=false;$("wait").hidden=true});
 $("qz").onsubmit=function(e){e.preventDefault();var f=e.target,msg=$("msg");
@@ -133,7 +133,7 @@ if(id=="certificate")return certView();
 if(id.charAt(0)=="m"){var u=+id.slice(1),name="Module "+u+" graded assessment";if(!modOpen(u))return locked(name,"Finish every lesson in module "+u+" first.");
 return call({action:"module",module:String(u)}).then(function(r){if(n==shown)moduleView(u,sync(r).q)}).catch(function(x){if(n==shown)locked(name,x.message)})}
 var l=all[idx(id)],title=l.id+" "+l.t;
-if(l.id=="1.1")return lesson(l,"../videos/lesson-1-1.mp4?v=3",l.s,l.q,function(ans){var res=l.q.map(function(q,k){return{right:ans[k]==q.a,e:q.e}}),s=res.filter(function(r){return r.right}).length;return Promise.resolve({score:s,pass:s>=2,results:res})});
+if(l.id=="1.1")return lesson(l,"../videos/lesson-1-1.mp4?v=4",l.s,l.q,function(ans){var res=l.q.map(function(q,k){return{right:ans[k]==q.a,e:q.e}}),s=res.filter(function(r){return r.right}).length;return Promise.resolve({score:s,pass:s>=2,results:res})});
 if(!API||!token)return locked(title,has(l)?"Lesson 1.1 is free. The rest of the course opens with a purchase, and each lesson unlocks when you pass the quiz before it.":"This lesson is coming soon.");
 $("main").innerHTML='<div class="pl-box pl-lock">Loading your lesson…</div>';
 call({action:"lesson",lesson:l.id}).then(function(r){if(n!=shown)return;sync(r);side();lesson(l,r.video,r.s,r.q,function(ans){return call({action:"quiz",lesson:l.id,answers:ans}).then(sync)})}).catch(function(x){if(n==shown)locked(title,x.message)})}
