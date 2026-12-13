@@ -183,7 +183,7 @@ if(id=="certificate")return certView();
 if(id.charAt(0)=="m"){var u=+id.slice(1),name="Module "+u+" graded assessment";if(!modOpen(u))return locked(name,"Finish every lesson in module "+u+" first.");
 return call({action:"module",module:String(u)}).then(function(r){if(n==shown)moduleView(u,sync(r).q)}).catch(function(x){if(n==shown)locked(name,x.message)})}
 var l=all[idx(id)],title=l.id+" "+l.t;
-window.CP=l.cp;window.NT=l.nt;window.WM="";if(l.id=="1.1")return lesson(l,"../videos/lesson-1-1.mp4?v=6",l.s,l.q,function(ans){var res=l.q.map(function(q,k){return{right:ans[k]==q.a,e:q.e}}),s=res.filter(function(r){return r.right}).length;return Promise.resolve({score:s,pass:s>=2,results:res})});
+window.CP=l.cp;window.NT=l.nt;window.WM="";if(l.id=="1.1")return lesson(l,"../videos/lesson-1-1.mp4?v=7",l.s,l.q,function(ans){var res=l.q.map(function(q,k){return{right:ans[k]==q.a,e:q.e}}),s=res.filter(function(r){return r.right}).length;return Promise.resolve({score:s,pass:s>=2,results:res})});
 if(!API||!token)return locked(title,has(l)?"Lesson 1.1 is free. The rest of the course opens with a purchase, and each lesson unlocks when you pass the quiz before it.":"This lesson is coming soon.");
 $("main").innerHTML='<div class="pl-box pl-lock">Loading your lesson…</div>';
 call({action:"lesson",lesson:l.id}).then(function(r){if(n!=shown)return;sync(r);side();window.CP=r.cp;window.NT=r.nt;window.WM=r.viewer||"";lesson(l,r.video,r.s,r.q,function(ans){return call({action:"quiz",lesson:l.id,answers:ans}).then(sync)})}).catch(function(x){if(n==shown)locked(title,x.message)})}
