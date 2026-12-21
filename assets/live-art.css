@@ -59,4 +59,4 @@
 @keyframes hxCk{0%,6%{opacity:0;stroke-dashoffset:30}14%,88%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:30}}
 @keyframes hxLk{0%,6%{opacity:1}9%,88%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.hx *,.hx-path *,.hx-path,.cs-hero-fx .cs-tag,.cs-hero-fx .cs-tag::after,.hx-pace{animation:none!important}.hx-sy{display:none}.hx-c1,.hx-c2{stroke-dashoffset:0}}
-@media(max-width:700px){.hx-sy span:nth-child(n+7){display:none}.hx-sy span{opacity:.0}.hx-sy span{animation-name:hxUpS}@keyframes hxUpS{0%{transform:translateY(0);opacity:0}15%{opacity:.35}85%{opacity:.3}100%{transform:translateY(-300px);opacity:0}}}
+@media(max-width:900px){.hx-sy{display:none}}
