@@ -13,3 +13,17 @@
 @keyframes csShine{0%,55%{left:-60%}100%{left:130%}}
 .lv-ov{position:absolute;pointer-events:none;overflow:hidden;z-index:2}
 @media(prefers-reduced-motion:reduce){.cs-course-card,.cs-course-card .cs-tag,.cs-course-card .btn-red,.cs-course-card .btn-red::after{animation:none!important}.lv-ov{display:none}}
+
+/* Course progress card (#mine) - shown by the page script once a learner has progress */
+#mine[style*="display: block"]{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"title cta" "bar bar";align-items:center;gap:14px 20px;padding:22px 26px!important;border-radius:18px!important;background:linear-gradient(135deg,#FFF8E1 0%,#FFEFC2 100%)!important;border:1px solid #F3DFA2;box-shadow:0 8px 24px rgba(180,130,20,.14);text-align:left!important}
+#mine>b{grid-area:title;font-size:18px;font-weight:800;color:#0C1A33;display:flex;align-items:center;gap:10px}
+#mine>b::before{content:"";width:34px;height:34px;border-radius:10px;flex:none;background:#1E9E5A url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg>") center/20px no-repeat;animation:mnPulse 2.4s ease-in-out infinite}
+#mine>div{grid-area:bar;height:12px!important;margin:0!important;border-radius:999px!important;background:#EADFC0!important;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+#mine>div>i{position:relative;overflow:hidden;min-width:12px;border-radius:999px!important;background:linear-gradient(90deg,#1E9E5A,#3CCB7F)!important;box-shadow:0 0 8px rgba(30,158,90,.45);transition:width .8s ease}
+#mine>div>i::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:mnShine 2.6s ease-in-out infinite}
+#mine>a{grid-area:cta;display:inline-block;padding:11px 22px;border-radius:999px;background:#0C1A33;color:#fff!important;font-weight:800;font-size:15px;text-decoration:none!important;box-shadow:0 4px 12px rgba(12,26,51,.25);transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+#mine>a:hover{background:#1E9E5A;transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,158,90,.35)}
+@keyframes mnShine{0%{left:-50%}70%,100%{left:120%}}
+@keyframes mnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@media(max-width:560px){#mine[style*="display: block"]{grid-template-columns:1fr;grid-template-areas:"title" "bar" "cta"}#mine>a{text-align:center}}
+@media(prefers-reduced-motion:reduce){#mine>b::before,#mine>div>i::after{animation:none!important}}
