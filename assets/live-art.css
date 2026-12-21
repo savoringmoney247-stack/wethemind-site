@@ -27,3 +27,35 @@
 @keyframes mnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 @media(max-width:640px){#mine[style*="display: block"]{grid-template-columns:1fr;grid-template-areas:"title" "bar" "cta"}#mine>a{text-align:center}}
 @media(prefers-reduced-motion:reduce){#mine>b::before,#mine>div>i::after{animation:none!important}}
+
+/* courses hero live animation */
+.cs-hero-fx{position:relative;overflow:hidden;padding-bottom:64px}
+.cs-hero-fx>.wrap{position:relative;z-index:2}
+.hx{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hx-st i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.2;animation:hxTw var(--z) ease-in-out var(--d) infinite}
+@keyframes hxTw{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.9;transform:scale(1.8)}}
+.hx-sy span{position:absolute;bottom:-40px;font:700 var(--s)/1 Fredoka,Nunito,system-ui,sans-serif;color:var(--c);opacity:0;animation:hxUp var(--t) linear var(--d) infinite}
+@keyframes hxUp{0%{transform:translateY(0) rotate(-8deg);opacity:0}10%{opacity:.5}85%{opacity:.4}100%{transform:translateY(-420px) rotate(10deg);opacity:0}}
+.hx-g{position:absolute;left:0;bottom:0;width:100%;height:110px;opacity:.75}
+.hx-c1,.hx-c2{stroke-dasharray:100;stroke-dashoffset:100;animation:hxDraw 7s ease-in-out infinite}
+.hx-c2{animation-delay:.6s;opacity:.7}
+@keyframes hxDraw{0%{stroke-dashoffset:100}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+.cs-hero-fx .cs-tag{position:relative;animation:hxBob 3s ease-in-out infinite}
+.cs-hero-fx .cs-tag::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);background-size:250% 100%;animation:hxSh 3.6s ease-in-out infinite}
+@keyframes hxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hxSh{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+.hx-pace{display:inline-block;background:linear-gradient(90deg,#FDBB0B,#FF7AA2,#7CC4FF,#FDBB0B);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:hxGrad 5s linear infinite}
+@keyframes hxGrad{to{background-position:300% 0}}
+.hx-path{position:relative;display:flex;justify-content:space-between;align-items:center;width:min(360px,80%);margin:30px auto 0}
+.hx-path u{position:absolute;left:18px;right:18px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:rgba(255,255,255,.18)}
+.hx-path b{position:absolute;left:18px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:linear-gradient(90deg,#FDBB0B,#FF7AA2);z-index:1;width:0;animation:hxFill 8s ease-in-out infinite}
+@keyframes hxFill{0%{width:0}60%,88%{width:calc(100% - 36px)}100%{width:calc(100% - 36px);opacity:0}}
+.hx-path em{position:relative;z-index:2;width:36px;height:36px;border-radius:50%;background:#1B2D52;border:2px solid rgba(255,255,255,.3);color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;animation:hxNode 8s ease-in-out infinite;animation-delay:calc(var(--i)*1.2s - .1s)}
+.hx-path em svg{width:18px;height:18px;grid-area:1/1}
+.hx-path .ck{opacity:0;stroke-dasharray:30;stroke-dashoffset:30;animation:hxCk 8s ease-out infinite;animation-delay:calc(var(--i)*1.2s)}
+.hx-path .lk{animation:hxLk 8s ease-out infinite;animation-delay:calc(var(--i)*1.2s)}
+.hx-path em svg{overflow:visible}
+@keyframes hxNode{0%,6%{background:#1B2D52;border-color:rgba(255,255,255,.3);transform:scale(1)}10%{transform:scale(1.35)}16%,88%{background:#FDBB0B;border-color:#FDBB0B;color:#0C1A33;transform:scale(1)}100%{background:#1B2D52;border-color:rgba(255,255,255,.3);transform:scale(1)}}
+@keyframes hxCk{0%,6%{opacity:0;stroke-dashoffset:30}14%,88%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:30}}
+@keyframes hxLk{0%,6%{opacity:1}9%,88%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hx *,.hx-path *,.hx-path,.cs-hero-fx .cs-tag,.cs-hero-fx .cs-tag::after,.hx-pace{animation:none!important}.hx-sy{display:none}.hx-c1,.hx-c2{stroke-dashoffset:0}}
