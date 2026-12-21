@@ -19,7 +19,7 @@ ready(function(){
  /* reveal on scroll */
  if(!rm&&!skip&&"IntersectionObserver"in w){
   var sel='section :is(h2,.lead,[class*="card"],[class*="tile"],figure,details,table,blockquote,.cs-how li,.cs-gal figure,.faq-item,.price,.pricing-card)';
-  var all=[].slice.call(d.querySelectorAll(sel)).filter(function(e){return !e.closest("header,nav,footer,.lv-fx,.hx,.cs-hero-fx")&&!e.parentElement.closest(sel)&&e.getBoundingClientRect().top>w.innerHeight*.92});
+  var all=[].slice.call(d.querySelectorAll(sel)).filter(function(e){return !e.closest("header,nav,footer,.lv-fx,.cs-hero-fx")&&!e.parentElement.closest(sel)&&e.getBoundingClientRect().top>w.innerHeight*.92});
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("lv-on");io.unobserve(x.target);setTimeout(function(){x.target.classList.remove("lv-rv","lv-on");x.target.style.transitionDelay=""},1400)}})},{rootMargin:"0px 0px -8% 0px",threshold:.06});
   all.forEach(function(e){var i=[].indexOf.call(e.parentElement.children,e);e.style.setProperty("--lvi",Math.min(i,5));e.classList.add("lv-rv");io.observe(e)});
   setTimeout(function(){d.querySelectorAll(".lv-rv:not(.lv-on)").forEach(function(e){if(e.getBoundingClientRect().top<w.innerHeight)e.classList.add("lv-on")})},2500)}
