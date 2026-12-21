@@ -36,3 +36,7 @@ body{animation:lvIn .5s ease-out both}
 @media(prefers-reduced-motion:reduce){body{animation:none}.lv-rv{opacity:1;translate:none;transition:none}.lv-fx i,.lv-fx b,#lv-pill,#lv-pill span,:is(.btn-primary,.btn-red,.btn2.btn-red,.lv-cta),:is(.btn-primary,.btn-red,.btn2.btn-red,.lv-cta)::after{animation:none!important}}
 /* keep hero text above decorative blobs and circles */
 section[class*="hero"] :is(h1,h2,p,ul,ol,.lead,.eyebrow,.btn,a.btn2,[class*="facts"],[class*="trust"],[class*="cta"]){position:relative;z-index:3}
+/* one font across the whole site: Nunito (math, code and drawings keep their own) */
+@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/assets/fonts/nunito-var.woff2) format("woff2")}
+html,body,body :not(.katex):not(.katex *):not(code):not(pre):not(pre *):not(kbd):not(samp):not(svg *):not(math):not(math *):not([class*="mono"]):not([class*="code"]){font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+h1,h2,h3,h4,.big,.hx-pace,.cs-tag{font-weight:800}
