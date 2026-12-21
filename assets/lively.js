@@ -10,7 +10,7 @@ ready(function(){
   if(pill){pill.classList.toggle("lv-show",w.scrollY>520&&w.scrollY<h-700)}}
  w.addEventListener("scroll",function(){if(!tk)tk=w.requestAnimationFrame(pr)},{passive:true});
  /* hero ambience */
- d.querySelectorAll('[class*="hero"]:not(.hx):not(.cs-hero-fx)').forEach(function(s,n){
+ d.querySelectorAll('section[class*="hero"]:not(.cs-hero-fx)').forEach(function(s,n){
   if(n>1||s.querySelector(".lv-fx")||s.offsetHeight<180||s.closest("header,nav"))return;
   var f=d.createElement("div");f.className="lv-fx";f.setAttribute("aria-hidden","true");
   var h="<i></i><i></i><i></i>";for(var k=0;k<7;k++)h+='<b style="left:'+(6+Math.random()*88).toFixed(0)+'%;top:'+(8+Math.random()*80).toFixed(0)+'%;animation-delay:'+(Math.random()*3.4).toFixed(1)+'s"></b>';
