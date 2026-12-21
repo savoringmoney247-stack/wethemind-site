@@ -34,3 +34,5 @@ body{animation:lvIn .5s ease-out both}
 @keyframes lvWave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(16deg)}80%{transform:rotate(-8deg)}90%{transform:rotate(12deg)}}
 @media print{#lv-pill,#lv-prog,.lv-fx{display:none!important}.lv-rv{opacity:1!important;translate:none!important}}
 @media(prefers-reduced-motion:reduce){body{animation:none}.lv-rv{opacity:1;translate:none;transition:none}.lv-fx i,.lv-fx b,#lv-pill,#lv-pill span,:is(.btn-primary,.btn-red,.btn2.btn-red,.lv-cta),:is(.btn-primary,.btn-red,.btn2.btn-red,.lv-cta)::after{animation:none!important}}
+/* keep hero text above decorative blobs and circles */
+section[class*="hero"] :is(h1,h2,p,ul,ol,.lead,.eyebrow,.btn,a.btn2,[class*="facts"],[class*="trust"],[class*="cta"]){position:relative;z-index:3}
