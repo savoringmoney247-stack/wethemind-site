@@ -114,12 +114,6 @@
         '<circle r="10" fill="#fff" stroke="#E52421" stroke-width="3"><animateMotion path="M217 161L612 473" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3s" repeatCount="indefinite"/></circle>' +
         stars([[120, 97, 14, "#fff"], [620, 90, 9, "#FFD54F"], [90, 330, 8]]);
     },
-    u3: function () {
-      return '<circle cx="253" cy="278" r="96" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="70 540" opacity=".6"><animateTransform attributeName="transform" type="rotate" from="0 253 278" to="360 253 278" dur="8s" repeatCount="indefinite"/></circle>' +
-        '<circle cx="428" cy="181" r="60" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="50 330" opacity=".6"><animateTransform attributeName="transform" type="rotate" from="360 428 181" to="0 428 181" dur="5.3s" repeatCount="indefinite"/></circle>' +
-        '<circle cx="559" cy="245" r="42" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="36 230" opacity=".6"><animateTransform attributeName="transform" type="rotate" from="0 559 245" to="360 559 245" dur="3.4s" repeatCount="indefinite"/></circle>' +
-        stars([[340, 230, 12, "#FFD54F"], [493, 213, 10, "#FFD54F"], [680, 80, 9], [100, 100, 9]]);
-    },
     u4: function () {
       var ch = [0, .5, 1].map(function (d) { return '<path d="M0 0l16-12v24z" fill="#E52421" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="' + d + 's" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="292 450;200 450" dur="1.5s" begin="' + d + 's" repeatCount="indefinite"/></path>'; }).join("");
       return ch + ping(523, 158, 34, "#E52421", 0, 2) +
