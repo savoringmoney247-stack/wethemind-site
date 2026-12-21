@@ -1,0 +1,15 @@
+/* Live illustrations: animated course card + animated overlays on course images */
+.cs-course-card{position:relative;overflow:hidden;padding:0 28px 28px!important;border-radius:22px!important;border:1px solid #EADFC0!important;box-shadow:0 14px 34px rgba(12,26,51,.12)!important;transition:transform .2s,box-shadow .2s;animation:csUp .7s ease both}
+.cs-course-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(12,26,51,.18)!important}
+.cs-course-card::before{content:"";display:block;height:190px;margin:0 -28px 22px;background:url(/assets/art/course-card.svg) center/cover no-repeat}
+.cs-course-card .cs-tag{box-shadow:0 3px 10px rgba(255,193,7,.45);animation:csPop 2.4s ease-in-out infinite}
+.cs-course-card h2{margin-top:12px!important}
+.cs-course-card .btn-red{position:relative;overflow:hidden;box-shadow:0 8px 18px rgba(229,36,33,.32);transition:transform .15s,box-shadow .15s;animation:csGlow 2.4s ease-in-out infinite}
+.cs-course-card .btn-red::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:csShine 3.6s ease-in-out infinite}
+.cs-course-card .btn-red:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(229,36,33,.4)}
+@keyframes csUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes csPop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes csGlow{0%,100%{box-shadow:0 8px 18px rgba(229,36,33,.32)}50%{box-shadow:0 8px 28px rgba(229,36,33,.6)}}
+@keyframes csShine{0%,55%{left:-60%}100%{left:130%}}
+.lv-ov{position:absolute;pointer-events:none;overflow:hidden;z-index:2}
+@media(prefers-reduced-motion:reduce){.cs-course-card,.cs-course-card .cs-tag,.cs-course-card .btn-red,.cs-course-card .btn-red::after{animation:none!important}.lv-ov{display:none}}
