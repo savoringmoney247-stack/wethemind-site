@@ -59,7 +59,7 @@
     hero: function () {
       return glow(158, 89, 46, "#FFD54F", 4) + ping(353, 136, 40, "#FDBB0B", 0) + ping(353, 136, 40, "#FDBB0B", 1.1) +
         '<rect x="423" y="145" width="130" height="90" rx="6" fill="#FDBB0B" opacity="0"><animate attributeName="opacity" values="0;.3;0" dur="3s" repeatCount="indefinite"/></rect>' +
-        glow(311, 331, 36, "#7FB8FF", 3.2) + stars([[650, 44, 12, "#FFD54F"], [261, 53, 10], [158, 89, 14, "#fff"], [590, 300, 8, "#FFD54F"], [76, 250, 9]]);
+        glow(311, 331, 26, "#7FB8FF", 3.2) + stars([[650, 44, 12, "#FFD54F"], [261, 53, 10], [158, 89, 14, "#fff"], [590, 300, 8, "#FFD54F"], [76, 250, 9]]);
     },
     tutor: function () {
       return '<rect x="334" y="53" width="416" height="250" rx="10" fill="#7FB8FF" opacity="0"><animate attributeName="opacity" values="0;.14;0" dur="3.4s" repeatCount="indefinite"/></rect>' +
@@ -72,13 +72,13 @@
         '<ellipse cx="498" cy="172" rx="13" ry="34" fill="#FF9F1C" transform="rotate(45 498 172)"><animate attributeName="ry" values="26;42;30;38;26" dur=".5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.6;.9" dur=".4s" repeatCount="indefinite"/></ellipse>' +
         '<ellipse cx="498" cy="172" rx="6" ry="18" fill="#FFF3B0" transform="rotate(45 498 172)"><animate attributeName="ry" values="14;22;14" dur=".35s" repeatCount="indefinite"/></ellipse>' +
         [0, .9, 1.8, 2.7].map(function (d) { return '<circle r="5" fill="#FDBB0B"><animateMotion path="M331 400 C340 300 400 240 498 172" dur="3.4s" begin="' + d + 's" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.4s" begin="' + d + 's" repeatCount="indefinite"/></circle>'; }).join("") +
-        glow(183, 158, 18, "#7FD6FF", 2.4);
+        glow(201, 314, 20, "#7FD6FF", 2.4);
     },
     pottery: function () {
       var vase = '<path d="M405 205L478 205Q520 290 500 330Q490 380 488 405L395 405Q380 380 372 330Q355 280 405 205Z"/>';
       var id = "lvv" + (++uid);
       return march("M399 178a40 10 0 1 0 80 0a40 10 0 1 0-80 0", "#E52421", 4, "16 12", 1.4) +
-        march("M295 414a150 26 0 1 0 300 0a150 26 0 1 0-300 0", "rgba(255,255,255,.85)", 4, "18 14", 2.2) +
+        march("M334 372a110 20 0 1 0 220 0a110 20 0 1 0-220 0", "rgba(255,255,255,.85)", 4, "18 14", 2.2) +
         '<defs><clipPath id="' + id + '">' + vase + '</clipPath></defs><g clip-path="url(#' + id + ')"><ellipse cx="380" cy="305" rx="7" ry="110" fill="#fff" opacity=".45"><animate attributeName="cx" values="372;500;372" dur="3.2s" repeatCount="indefinite"/><animate attributeName="rx" values="4;12;4" dur="3.2s" repeatCount="indefinite"/></ellipse></g>' +
         shine('<rect x="28" y="25" width="250" height="210"/>', 28, 25, 250, 210, 4.5) + stars([[445, 160, 10, "#FFD54F"], [650, 130, 8], [120, 270, 8]]);
     },
@@ -103,7 +103,7 @@
     },
     u1: function () {
       var r = "";
-      for (var i = 0; i < 10; i++) r += '<path d="M688 81L' + (688 + 700 * Math.cos(i * Math.PI / 5 - .06)).toFixed(0) + " " + (81 + 700 * Math.sin(i * Math.PI / 5 - .06)).toFixed(0) + "L" + (688 + 700 * Math.cos(i * Math.PI / 5 + .06)).toFixed(0) + " " + (81 + 700 * Math.sin(i * Math.PI / 5 + .06)).toFixed(0) + 'Z" fill="#FFF3B0" opacity=".22"/>';
+      for (var i = 0; i < 10; i++) r += '<path d="M688 81L' + (688 + 250 * Math.cos(i * Math.PI / 5 - .06)).toFixed(0) + " " + (81 + 250 * Math.sin(i * Math.PI / 5 - .06)).toFixed(0) + "L" + (688 + 250 * Math.cos(i * Math.PI / 5 + .06)).toFixed(0) + " " + (81 + 250 * Math.sin(i * Math.PI / 5 + .06)).toFixed(0) + 'Z" fill="#FFF3B0" opacity=".2"/>';
       return '<g><animateTransform attributeName="transform" type="rotate" from="0 688 81" to="360 688 81" dur="40s" repeatCount="indefinite"/>' + r + "</g>" + glow(688, 81, 54, "#FFD54F", 3.6) +
         [0, .5, 1].map(function (d) { return '<line x1="0" y1="0" x2="46" y2="0" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;.9;0" dur="1s" begin="' + d + 's" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="110 ' + (255 + d * 14) + ";40 " + (255 + d * 14) + '" dur="1s" begin="' + d + 's" repeatCount="indefinite"/></line>'; }).join("") +
         ping(397, 316, 46, "#E52421", 0, 2.4) + ping(397, 316, 46, "#E52421", 1.2, 2.4) +
