@@ -3,7 +3,4 @@
 @font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/outfit-ext-var.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 html,body,body :not(.katex):not(.katex *):not(pre):not(pre *):not(math):not(math *),svg text,svg tspan{font-family:Outfit,Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
 body{letter-spacing:.005em;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.big,.hx-pace{font-weight:800;letter-spacing:-.012em;line-height:1.12}
-h4,h5,strong,b,th{font-weight:700}
-.cs-tag,.eyebrow,[class*="eyebrow"],[class*="badge"]:not(img),[class*="chip"],.lbl,.trust-item .lbl,summary.cs-unit-label{text-transform:uppercase;letter-spacing:.09em;font-weight:800}
-.btn,.btn2,[class*="btn-"],button:not(.lv-no),a.wf-cta strong,#lv-pill,.offer-cta,.v-cta,nav .btn,.nav-links a.btn,header a[class*="btn"],a[class*="cta"]{text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.ss-btn.ss-fixed,.ss-btn.ss-fixed-m{display:none!important}
