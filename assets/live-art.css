@@ -25,5 +25,5 @@
 #mine>a:hover{background:#1E9E5A;transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,158,90,.35)}
 @keyframes mnShine{0%{left:-50%}70%,100%{left:120%}}
 @keyframes mnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-@media(max-width:560px){#mine[style*="display: block"]{grid-template-columns:1fr;grid-template-areas:"title" "bar" "cta"}#mine>a{text-align:center}}
+@media(max-width:640px){#mine[style*="display: block"]{grid-template-columns:1fr;grid-template-areas:"title" "bar" "cta"}#mine>a{text-align:center}}
 @media(prefers-reduced-motion:reduce){#mine>b::before,#mine>div>i::after{animation:none!important}}
