@@ -7,7 +7,7 @@
 // - a new version installs straight from the server (never from the browser's own HTTP cache).
 // So an installed copy (from a browser, or the Play Store app) picks up every update without
 // being uninstalled. Bump CACHE_NAME whenever the cached files change.
-const CACHE_NAME = "marginalia-v70";
+const CACHE_NAME = "marginalia-v71";
 
 const APP_SHELL = [
   "./",
@@ -55,6 +55,9 @@ function isPage(req) {
 
 function putInCache(req, res) {
   if (res && res.status === 200 && res.type === "basic") {
+    // Never keep an error page that was served in place of a script (it would break the app until cleared).
+    const ct = res.headers.get("content-type") || "";
+    if (/\.js(\?|$)/.test(req.url) && !/javascript|ecmascript/i.test(ct)) return res;
     const copy = res.clone();
     caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
   }
