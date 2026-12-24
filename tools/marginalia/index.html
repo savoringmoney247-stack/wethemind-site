@@ -4881,7 +4881,7 @@ function wrapText(text, font, size, maxWidth){
 window.addEventListener("resize", ()=>{ /* keep current scale; user can rezoom */ });
 
 /* ---------------- PWA: service worker, install prompt, file handling, drag&drop ---------------- */
-const MG_BUILD = "69";
+const MG_BUILD = "70";
 (function buildStamp(){
   document.documentElement.setAttribute("data-build", MG_BUILD);   // no visible label; check with: document.documentElement.dataset.build
   // Self-update: if the server has a newer build than the one running, drop old caches and reload once.
@@ -4902,9 +4902,11 @@ if ("serviceWorker" in navigator){
   let swReg = null, hadController = !!navigator.serviceWorker.controller, updateShown = false;
   // Also watch plans.js directly: a change to it alone (plans, sign-in, ads) never changes sw.js,
   // so the service worker would not notice it. Compare a fingerprint of the file instead.
-  let jsSig = null, pendingSig = null;
+  let jsSig = null, pendingSig = null, lastJsCheck = 0;
   const jsCheck = ()=>{
-    if (navigator.onLine === false) return;
+    if (navigator.onLine === false || document.hidden) return;        // nothing to check while the window is in the background
+    const now = Date.now(); if (now - lastJsCheck < 20000) return;      // focus / visible / timer can fire together: one download is enough
+    lastJsCheck = now;
     Promise.all(["plans.js", "index.html"].map(u=>fetch(u + "?c=" + Date.now(), {cache:"no-store"}).then(r=>r.ok ? r.text() : ""))).then(parts=>{
       if (parts.some(p=>!p)) return;
       // Fingerprint only what really identifies a release (the build number, the plans.js version
