@@ -1577,6 +1577,9 @@ function auditVisiblePages(){
   }
 }
 setInterval(auditVisiblePages, 1500);
+// When the window comes back to the front, repaint what is on screen straight away.
+document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) auditVisiblePages(); });
+window.addEventListener("focus", ()=> auditVisiblePages());
 
 /* ---------------- session: reopen the PDFs that were open when the page was refreshed ---------------- */
 // The file itself is kept in the browser's own storage (never uploaded anywhere). Files larger than
@@ -2336,7 +2339,9 @@ function computeInitialScale(){
 let fitTimer = null, lastFitBox = "";
 function refitIfNeeded(force){
   if (!ui.autoFit || !pages.length) return;
+  if (document.hidden) return;                         // covered / minimised windows report odd sizes: keep the layout as it is
   const r = stageWrap.getBoundingClientRect();
+  if (r.width < 120 || r.height < 120) return;
   const box = Math.round(r.width/4)+"x"+Math.round(r.height/4);
   if (!force && box === lastFitBox) return;
   lastFitBox = box;
@@ -2492,7 +2497,8 @@ const pageIO = new IntersectionObserver((entries)=>{
   for (const e of entries){
     const r = domRefs[e.target.dataset.id];
     if (!r || !r.ps) continue;
-    if (e.isIntersecting) makeLive(r.ps); else releasePage(r.ps);
+    if (e.isIntersecting) makeLive(r.ps);
+    else if (!document.hidden && document.hasFocus()) releasePage(r.ps);   // never empty pages while another window is in front / being screen-shared
   }
 }, {root: stageWrap, rootMargin: "1400px 0px"});
 
@@ -4875,7 +4881,7 @@ function wrapText(text, font, size, maxWidth){
 window.addEventListener("resize", ()=>{ /* keep current scale; user can rezoom */ });
 
 /* ---------------- PWA: service worker, install prompt, file handling, drag&drop ---------------- */
-const MG_BUILD = "68";
+const MG_BUILD = "69";
 (function buildStamp(){
   document.documentElement.setAttribute("data-build", MG_BUILD);   // no visible label; check with: document.documentElement.dataset.build
   // Self-update: if the server has a newer build than the one running, drop old caches and reload once.
@@ -4896,16 +4902,21 @@ if ("serviceWorker" in navigator){
   let swReg = null, hadController = !!navigator.serviceWorker.controller, updateShown = false;
   // Also watch plans.js directly: a change to it alone (plans, sign-in, ads) never changes sw.js,
   // so the service worker would not notice it. Compare a fingerprint of the file instead.
-  let jsSig = null;
+  let jsSig = null, pendingSig = null;
   const jsCheck = ()=>{
     if (navigator.onLine === false) return;
     Promise.all(["plans.js", "index.html"].map(u=>fetch(u + "?c=" + Date.now(), {cache:"no-store"}).then(r=>r.ok ? r.text() : ""))).then(parts=>{
       if (parts.some(p=>!p)) return;
-      const t = parts.join("\u0001");
-      let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
-      const sig = t.length + ":" + h;
+      // Fingerprint only what really identifies a release (the build number, the plans.js version
+      // and plans.js itself), never the whole page: the host/CDN can add small changing bits to
+      // index.html, which used to raise a false "new version" message.
+      const js = parts[0], bm = /const MG_BUILD = "(\d+)"/.exec(parts[1]), pv = /plans\.js\?v=(\d+)/.exec(parts[1]);
+      if (!bm) return;
+      let h = 0; for (let i = 0; i < js.length; i++) h = (h * 31 + js.charCodeAt(i)) | 0;
+      const sig = bm[1] + "|" + (pv ? pv[1] : "") + "|" + js.length + ":" + h;
       if (jsSig === null){ jsSig = sig; return; }
-      if (sig === jsSig || updateShown) return;
+      if (sig === jsSig || updateShown){ pendingSig = null; return; }
+      if (pendingSig !== sig){ pendingSig = sig; return; }     // a real release shows up on two checks in a row
       updateShown = true;
       if (!curDoc) location.reload(); else showUpdateReady();
     }).catch(()=>{});
