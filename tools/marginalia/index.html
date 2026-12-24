@@ -35,6 +35,21 @@ if (typeof pdfjsLib === "undefined"){
   document.write('<script src="pdf.min.js?r=' + Date.now() + '"><\/script>');
 }
 </script>
+<script>
+/* Still missing: clear this app's saved copies and its service worker, then start fresh - once only, so it can never loop. */
+if (typeof pdfjsLib === "undefined"){
+  var mgDone = false; try{ mgDone = sessionStorage.getItem("mgLibReset") === "1"; sessionStorage.setItem("mgLibReset", "1"); }catch(e){}
+  if (!mgDone){
+    var mgGo = function(){ location.reload(); };
+    try{
+      var p = [];
+      if (window.caches) p.push(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return /^marginalia/.test(k); }).map(function(k){ return caches.delete(k); })); }));
+      if (navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.filter(function(r){ return /\/tools\/marginalia\//.test(r.scope); }).map(function(r){ return r.unregister(); })); }));
+      Promise.all(p).then(mgGo, mgGo);
+    }catch(e){ mgGo(); }
+  }
+}
+</script>
 <style>
 :root{
   --paper:#fbf7ee; --surface:#ffffff; --surface-2:#fdf3e0;
@@ -4888,7 +4903,7 @@ function wrapText(text, font, size, maxWidth){
 window.addEventListener("resize", ()=>{ /* keep current scale; user can rezoom */ });
 
 /* ---------------- PWA: service worker, install prompt, file handling, drag&drop ---------------- */
-const MG_BUILD = "71";
+const MG_BUILD = "72";
 (function buildStamp(){
   document.documentElement.setAttribute("data-build", MG_BUILD);   // no visible label; check with: document.documentElement.dataset.build
   // Self-update: if the server has a newer build than the one running, drop old caches and reload once.
@@ -4897,7 +4912,7 @@ const MG_BUILD = "71";
     const m = /const MG_BUILD = "(\d+)"/.exec(t);
     if (!m || m[1] === MG_BUILD) return;
     try{ if (sessionStorage.getItem("mgReloaded") === m[1]) return; sessionStorage.setItem("mgReloaded", m[1]); }catch(e){}
-    try{ const ks = await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); }catch(e){}
+    try{ const ks = await caches.keys(); await Promise.all(ks.filter(k=>/^marginalia/.test(k)).map(k=>caches.delete(k)));   // only this app's saved files, never another app's }catch(e){}
     try{ const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r=>r.update().catch(()=>{}))); }catch(e){}
     location.reload();
   }).catch(()=>{});
