@@ -498,6 +498,10 @@ button{font:inherit;cursor:pointer;}
 /* the browser must not zoom the whole app on a pinch; Manaluz zooms the page itself */
 .app{touch-action:pan-x pan-y}
 .stage{transform-origin:0 0}
+/* When a page is wider than the screen (zoomed in) it must be reachable on the left as well:
+   centring with auto margins keeps it centred when it fits and starts at the left edge when it does not. */
+.stage-wrap:not(.horiz) .stage{align-items:flex-start}
+.stage-wrap:not(.horiz) .stage > *{margin-left:auto;margin-right:auto}
 /* ---------- minimal UI: extras appear only when needed ---------- */
 /* options row only when a tool or a selected item has options */
 .propsbar:has(.props:empty){display:none}
@@ -2823,8 +2827,8 @@ function anchoredRelayout(){
   wrap.scrollTop = ratio * wrap.scrollHeight - wrap.clientHeight/2;
 }
 // Standard zoom steps (like browser / PDF viewers), so + and - always land on round numbers.
-const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
-const ZOOM_MIN = 0.2, ZOOM_MAX = 3;
+const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
+const ZOOM_MIN = 0.2, ZOOM_MAX = 5;
 function updateZoomLabel(){
   if (!zoomLabel) return;
   const pct = Math.round(ui.scale*100) + "%";
@@ -2915,7 +2919,7 @@ stageWrap.addEventListener("touchstart", (e)=>{
   if (e.touches.length !== 2 || !pages.length) return;
   abortActiveStroke();
   const mx = (e.touches[0].clientX + e.touches[1].clientX)/2, my = (e.touches[0].clientY + e.touches[1].clientY)/2;
-  pinch = {d0: touchDist(e.touches), s0: ui.scale, mx, my, k: 1};
+  pinch = {d0: touchDist(e.touches), s0: ui.scale, mx, my, cx: mx, cy: my, k: 1};
   const sr = stage.getBoundingClientRect();
   stage.style.transformOrigin = (mx - sr.left) + "px " + (my - sr.top) + "px";
   stage.style.willChange = "transform";
@@ -2926,15 +2930,18 @@ stageWrap.addEventListener("touchmove", (e)=>{
   e.preventDefault();
   const want = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, pinch.s0 * touchDist(e.touches) / pinch.d0));
   pinch.k = want / pinch.s0;
-  stage.style.transform = "scale(" + pinch.k + ")";                 // cheap live preview
+  // the fingers can also travel while pinching: the page follows them (zoom and pan together, like Drive)
+  pinch.cx = (e.touches[0].clientX + e.touches[1].clientX)/2; pinch.cy = (e.touches[0].clientY + e.touches[1].clientY)/2;
+  stage.style.transform = "translate3d(" + (pinch.cx - pinch.mx) + "px," + (pinch.cy - pinch.my) + "px,0) scale(" + pinch.k + ")";   // cheap live preview
   zoomLabel.textContent = Math.round(want*100) + "%";
 }, {passive:false, capture:true});
 function endPinch(){
   if (!pinch) return;
   const p = pinch; pinch = null;
   stage.style.transform = ""; stage.style.transformOrigin = ""; stage.style.willChange = "";
-  zoomAt(p.s0 * p.k, p.mx, p.my);                                      // then re-render sharply
-  snapZoom(p.mx, p.my);
+  zoomAt(p.s0 * p.k, p.mx, p.my);                                      // then re-render sharply (no snapping: it stays exactly where you left it)
+  stageWrap.scrollLeft -= (p.cx - p.mx); stageWrap.scrollTop -= (p.cy - p.my);
+  updateZoomLabel();
 }
 stageWrap.addEventListener("touchend", (e)=>{ if (pinch && e.touches.length < 2) endPinch(); }, {capture:true});
 stageWrap.addEventListener("touchcancel", ()=> endPinch(), {capture:true});
@@ -4903,7 +4910,7 @@ function wrapText(text, font, size, maxWidth){
 window.addEventListener("resize", ()=>{ /* keep current scale; user can rezoom */ });
 
 /* ---------------- PWA: service worker, install prompt, file handling, drag&drop ---------------- */
-const MG_BUILD = "73";
+const MG_BUILD = "74";
 (function buildStamp(){
   document.documentElement.setAttribute("data-build", MG_BUILD);   // no visible label; check with: document.documentElement.dataset.build
   // Self-update: if the server has a newer build than the one running, drop old caches and reload once.
