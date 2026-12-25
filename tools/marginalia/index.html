@@ -1629,6 +1629,10 @@ async function persistSessionList(){
 async function forgetSessionFile(d){
   try{ if (d.file){ await idbDel("sfile|" + autosaveKey(d)); } }catch(e){}
 }
+// Opening your earlier PDFs again can take a while on a phone. If you open or pick a file meanwhile,
+// that file must stay in front: the restore only fills the tab strip behind it.
+let userActed = false, userDoc = null;
+function keepUserDocInFront(){ if (userActed && userDoc && !userDoc.closed && curDoc !== userDoc) activateDoc(userDoc); }
 async function restoreSessionPdfs(){
   try{
     const list = await idbGet("session|list");
@@ -1642,8 +1646,9 @@ async function restoreSessionPdfs(){
       await loadPdfFile(file);
       const d = docs.find(x=> x.file && autosaveKey(x) === key);
       if (d && key === list.active) activeDoc = d;
+      keepUserDocInFront();
     }
-    if (activeDoc) activateDoc(activeDoc);
+    if (userActed) keepUserDocInFront(); else if (activeDoc) activateDoc(activeDoc);
   }catch(e){}
 }
 
@@ -2052,7 +2057,7 @@ function renderTabs(){
     const nm = document.createElement("span"); nm.className = "tab-name"; nm.textContent = d.name + (d.ready ? "" : " …");
     const x = document.createElement("button"); x.className = "tab-x"; x.title = "Close this file"; x.textContent = "×";
     t.append(nm, x);
-    t.addEventListener("click", ()=>{ if (t._lp){ t._lp = false; return; } activateDoc(d); });
+    t.addEventListener("click", ()=>{ if (t._lp){ t._lp = false; return; } userActed = true; userDoc = d; activateDoc(d); });
     t.addEventListener("contextmenu", (e)=>{ e.preventDefault(); openTabMenu(e.clientX, e.clientY, d); });
     let lpTimer = null;
     t.addEventListener("pointerdown", (e)=>{
@@ -2168,7 +2173,10 @@ function isImageFile(file){
 async function loadAnyFile(file){
   // Pictures are added with the Image tool, not opened as documents.
   if (isImageFile(file)){ showToast("To add a picture, use the Image tool in the toolbar."); return; }
-  return loadPdfFile(file);
+  userActed = true;
+  const d = await loadPdfFile(file);
+  if (d){ userDoc = d; if (!d.closed) activateDoc(d); }      // the file you just chose is the one you see
+  return d;
 }
 
 
@@ -2240,7 +2248,7 @@ class FileRangeTransport extends pdfjsLib.PDFDataRangeTransport {
 
 async function loadPdfFile(file){
   const dup = docs.find(x=> x.file && x.file.name===file.name && x.file.size===file.size && x.file.lastModified===file.lastModified);
-  if (dup){ activateDoc(dup); return; }
+  if (dup){ activateDoc(dup); return dup; }
   const d = openNewDoc(file.name.replace(/\.pdf$/i,"") || "document", file);
   try{
     const head = new Uint8Array(await file.slice(0, 1<<17).arrayBuffer());
@@ -2283,6 +2291,7 @@ async function loadPdfFile(file){
     measurePagesInBackground(d);
     if (d.pages.length <= 400) buildSearchIndex(d); else d.indexOnDemand = true;
     buildOutline(d);
+    return d;
   }catch(err){
     console.error(err);
     showToast("Couldn't open that PDF (it may be corrupted, password-protected, or use an unsupported encoding). Try re-scanning or re-saving it and opening again.");
@@ -4910,7 +4919,7 @@ function wrapText(text, font, size, maxWidth){
 window.addEventListener("resize", ()=>{ /* keep current scale; user can rezoom */ });
 
 /* ---------------- PWA: service worker, install prompt, file handling, drag&drop ---------------- */
-const MG_BUILD = "74";
+const MG_BUILD = "75";
 (function buildStamp(){
   document.documentElement.setAttribute("data-build", MG_BUILD);   // no visible label; check with: document.documentElement.dataset.build
   // Self-update: if the server has a newer build than the one running, drop old caches and reload once.
