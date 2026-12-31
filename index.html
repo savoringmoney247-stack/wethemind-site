@@ -94,7 +94,8 @@
 .hx-wico{display:flex;width:54px;height:54px;border-radius:16px;background:var(--yel);color:var(--navy);align-items:center;justify-content:center;margin-bottom:16px}
 .hx-why b{display:block;font-size:1.2rem;font-weight:600;margin-bottom:6px}.hx-why p{margin:0;color:#cfd8ea}
 /* more */
-.hx-more{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.hx-more{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto}
+.hx .hx-more{grid-template-columns:repeat(3,1fr)}@media(max-width:760px){.hx .hx-more{grid-template-columns:1fr}}
 .hx-more a{display:block;background:var(--tint);border-radius:20px;padding:26px;transition:transform .18s ease,background .18s ease}
 .hx-more a:hover{transform:translateY(-4px);background:var(--cream)}
 .hx-more b{display:block;font-size:1.15rem;font-weight:600;margin-bottom:4px}.hx-more p{margin:0;color:var(--mut)}
